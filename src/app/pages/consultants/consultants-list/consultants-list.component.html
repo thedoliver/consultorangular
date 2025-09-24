@@ -1,0 +1,10 @@
+<h1>Consultores</h1>
+<div class="grid">
+  <app-consultant-item
+    *ngFor="let c of (consultants$ | async)!"
+    [consultant]="c"
+    [canEdit]="isAdmin"
+    (edit)="onEdit($event)"
+    (remove)="onRemove($event)"
+  ></app-consultant-item>
+</div>

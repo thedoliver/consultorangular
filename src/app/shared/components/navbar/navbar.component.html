@@ -1,0 +1,10 @@
+<nav class="nav">
+    <a routerLink="/consultores">Consultores</a>
+    <a routerLink="/sobre">Sobre</a>
+    <a *ngIf="auth.isAdmin()" routerLink="/consultores/new">Novo</a>
+    <span class="grow"></span>
+    <span *ngIf="auth.isLoggedIn()">Olá, {{auth.current?.name}} ({{auth.current?.role}})</span>
+    <button *ngIf="auth.isLoggedIn()" (click)="logout()">Sair</button>
+    <a *ngIf="!auth.isLoggedIn()" routerLink="/login">Entrar</a>
+  </nav>
+  

@@ -1,0 +1,11 @@
+<div class="card">
+    <div class="title">{{ consultant.name }}</div>
+    <div class="sub">{{ consultant.speciality }} • R$ {{ consultant.rate }}/h</div>
+    <div class="muted">Ativo: {{ consultant.active ? 'Sim' : 'Não' }}</div>
+  
+    <div *ngIf="canEdit" class="actions">
+      <button (click)="edit.emit(consultant)">Editar</button>
+      <button (click)="remove.emit(consultant)">Excluir</button>
+    </div>
+  </div>
+  

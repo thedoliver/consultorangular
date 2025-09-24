@@ -1,0 +1,11 @@
+<h1>{{ editing ? 'Editar' : 'Novo' }} Consultor</h1>
+<form [formGroup]="form" (ngSubmit)="save()">
+  <label>Nome <input formControlName="name"></label>
+  <label>Especialidade <input formControlName="speciality"></label>
+  <label>Valor/h <input type="number" formControlName="rate"></label>
+  <label>
+    <input type="checkbox" formControlName="active"> Ativo
+  </label>
+  <button type="submit" [disabled]="form.invalid">Salvar</button>
+  <a routerLink="/consultores">Cancelar</a>
+</form>
